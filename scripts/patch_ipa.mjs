@@ -158,6 +158,8 @@ try {
   if (process.platform === "win32") {
     console.log("[*] Extracting Payload/RedditApp.app/RedditApp via .NET ZipFile...");
     runPowerShellZipScript(`
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::OpenRead('${psEscape(outputIpa)}')
 try {
@@ -175,6 +177,8 @@ try {
 
     console.log("[*] Updating IPA archive in-place (adding dylib, updating RedditApp, clearing _CodeSignature)...");
     runPowerShellZipScript(`
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::Open('${psEscape(outputIpa)}', [System.IO.Compression.ZipArchiveMode]::Update)
 try {
@@ -205,6 +209,8 @@ try {
 
     console.log("[*] Verifying patched IPA...");
     const verifyOut = runPowerShellZipScript(`
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::OpenRead('${psEscape(outputIpa)}')
 try {

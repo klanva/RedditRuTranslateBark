@@ -1,0 +1,34 @@
+name: Build RedditRuTranslateBark.dylib
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Show Xcode & Swift toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run Swift unit tests (RedditRuCoreTests)
+        run: swift test
+
+      - name: Compile arm64 iOS dylib (RedditRuTranslateBark.dylib)
+        run: bash scripts/build_dylib.sh
+
+      - name: Upload RedditRuTranslateBark.dylib artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: RedditRuTranslateBark-dylib
+          path: |
+            build/RedditRuTranslateBark.dylib
+          if-no-files-found: error
+          retention-days: 30

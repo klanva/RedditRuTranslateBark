@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+build/
+*.ipa
+*.dylib
+*.o
+.DS_Store
+server/reddit-bark-relay/.env
+server/reddit-bark-relay/data/
+server/reddit-bark-relay/bark-data/
+server/reddit-bark-relay/state.json
